@@ -1,0 +1,8 @@
+double power(double base, int exp) {
+    if (exp == 0) return 1.0;
+    if (exp % 2 == 0) {
+        double half = power(base, exp / 2);
+        return half * half;
+    }
+    return base * power(base, exp - 1);
+}

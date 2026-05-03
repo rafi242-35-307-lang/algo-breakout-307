@@ -1,0 +1,5 @@
+int array_max(int *arr, int size) {
+    if (size == 1) return arr[0];
+    int rest_max = array_max(arr, size - 1);
+    return (arr[size - 1] > rest_max) ? arr[size - 1] : rest_max;
+}

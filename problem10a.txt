@@ -1,0 +1,27 @@
+int knapsack_01(int *weights, int *values, int n, int W) {
+    int **dp = (int **)malloc((n + 1) * sizeof(int *));
+
+    for (int i = 0; i <= n; i++)
+        dp[i] = (int *)calloc(W + 1, sizeof(int));
+
+    for (int i = 1; i <= n; i++) {
+        for (int w = 0; w <= W; w++) {
+            dp[i][w] = dp[i - 1][w];
+
+            if (weights[i - 1] <= w) {
+                int take = dp[i - 1][w - weights[i - 1]] + values[i - 1];
+
+                if (take > dp[i][w])
+                    dp[i][w] = take;
+            }
+        }
+    }
+
+    int result = dp[n][W];
+
+    for (int i = 0; i <= n; i++)
+        free(dp[i]);
+
+    free(dp);
+    return result;
+}

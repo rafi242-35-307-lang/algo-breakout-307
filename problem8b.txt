@@ -1,0 +1,57 @@
+typedef struct {
+    int u, v, w;
+} Edge;
+
+static int parent_uf[MAXV], rank_uf[MAXV];
+
+int find_uf(int x) {
+    if (parent_uf[x] != x)
+        parent_uf[x] = find_uf(parent_uf[x]);
+    return parent_uf[x];
+}
+
+void union_uf(int x, int y) {
+    int px = find_uf(x), py = find_uf(y);
+
+    if (rank_uf[px] < rank_uf[py])
+        parent_uf[px] = py;
+    else if (rank_uf[px] > rank_uf[py])
+        parent_uf[py] = px;
+    else {
+        parent_uf[py] = px;
+        rank_uf[px]++;
+    }
+}
+
+static int edge_cmp(const void *a, const void *b) {
+    return ((Edge *)a)->w - ((Edge *)b)->w;
+}
+
+void kruskals_mst(Edge *edges, int E, int V) {
+    for (int i = 0; i < V; i++) {
+        parent_uf[i] = i;
+        rank_uf[i] = 0;
+    }
+
+    Edge *sorted = (Edge *)malloc(E * sizeof(Edge));
+    memcpy(sorted, edges, E * sizeof(Edge));
+    qsort(sorted, E, sizeof(Edge), edge_cmp);
+
+    int total = 0, count = 0;
+    printf("Kruskal's MST:\nEdge\tWeight\n");
+
+    for (int i = 0; i < E && count < V - 1; i++) {
+        int pu = find_uf(sorted[i].u);
+        int pv = find_uf(sorted[i].v);
+
+        if (pu != pv) {
+            union_uf(pu, pv);
+            printf("%d - %d\t%d\n", sorted[i].u, sorted[i].v, sorted[i].w);
+            total += sorted[i].w;
+            count++;
+        }
+    }
+
+    printf("Total weight: %d\n\n", total);
+    free(sorted);
+}

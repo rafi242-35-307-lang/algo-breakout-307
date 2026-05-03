@@ -1,0 +1,4 @@
+int array_sum(int *arr, int size) {
+    if (size == 0) return 0;
+    return arr[size - 1] + array_sum(arr, size - 1);
+}

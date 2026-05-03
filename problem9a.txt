@@ -1,0 +1,40 @@
+void dijkstra(int graph[MAXV][MAXV], int src, int V) {
+    int dist[MAXV], visited[MAXV];
+
+    for (int i = 0; i < V; i++) {
+        dist[i] = INF;
+        visited[i] = 0;
+    }
+
+    dist[src] = 0;
+
+    for (int count = 0; count < V - 1; count++) {
+        int u = -1;
+
+        for (int v = 0; v < V; v++) {
+            if (!visited[v] && (u == -1 || dist[v] < dist[u]))
+                u = v;
+        }
+
+        visited[u] = 1;
+
+        for (int v = 0; v < V; v++) {
+            if (graph[u][v] && !visited[v] &&
+                dist[u] != INF &&
+                dist[u] + graph[u][v] < dist[v]) {
+                dist[v] = dist[u] + graph[u][v];
+            }
+        }
+    }
+
+    printf("Dijkstra (src=%d):\nVertex\tDistance\n", src);
+
+    for (int i = 0; i < V; i++) {
+        if (dist[i] == INF)
+            printf("%d\tINF\n", i);
+        else
+            printf("%d\t%d\n", i, dist[i]);
+    }
+
+    printf("\n");
+}

@@ -1,0 +1,20 @@
+int min_coins(int *coins, int n, int amount) {
+    int *dp = (int *)malloc((amount + 1) * sizeof(int));
+
+    for (int i = 0; i <= amount; i++)
+        dp[i] = amount + 1;
+
+    dp[0] = 0;
+
+    for (int a = 1; a <= amount; a++) {
+        for (int c = 0; c < n; c++) {
+            if (coins[c] <= a && dp[a - coins[c]] + 1 < dp[a])
+                dp[a] = dp[a - coins[c]] + 1;
+        }
+    }
+
+    int result = (dp[amount] > amount) ? -1 : dp[amount];
+
+    free(dp);
+    return result;
+}

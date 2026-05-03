@@ -1,0 +1,23 @@
+void merge_sorted(int *a, int n, int *b, int m, int *out) {
+    int total = n + m;
+    int *src = (int *)malloc(total * sizeof(int));
+    for (int i = 0; i < n; i++) src[i]     = a[i];
+    for (int i = 0; i < m; i++) src[n + i] = b[i];
+ 
+    int filled = 0;
+    for (int k = 0; k < total; k++) {
+        int key = src[k];
+        int pos = filled;
+        for (int i = filled - 1; i >= 0; i--) {
+            if (out[i] > key) {
+                out[i + 1] = out[i];  /* shift right */
+                pos = i;
+            } else {
+                break;
+            }
+        }
+        out[pos] = key;
+        filled++;
+    }
+    free(src);
+}

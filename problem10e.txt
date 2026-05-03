@@ -1,0 +1,234 @@
+int lis(int *arr, int n) {
+    int *dp = (int *)malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) dp[i] = 1;
+
+    int best = 1;
+    for (int i = 1; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (arr[j] < arr[i] && dp[j] + 1 > dp[i])
+                dp[i] = dp[j] + 1;
+        }
+        if (dp[i] > best) best = dp[i];
+    }
+    free(dp);
+    return best;
+}
+
+static void print_arr(int *arr, int n) {
+    printf("{");
+    for (int i = 0; i < n; i++) printf("%d%s", arr[i], i < n-1 ? ", " : "");
+    printf("}\n");
+}
+
+int main(void) {
+    printf("=== Problem 1: Median via Selection Sort ===\n");
+    {
+        int a1[] = {7, 2, 10, 9, 1};
+        printf("Median: %d  (expected 7)\n", find_median(a1, 5));
+        int a2[] = {4, 1, 8, 3};
+        printf("Median: %d  (expected 3)\n\n", find_median(a2, 4));
+    }
+
+    printf("=== Problem 2: K-th Largest via Bubble Sort ===\n");
+    {
+        int a1[] = {3, 1, 7, 4, 9, 2};
+        printf("2nd largest: %d  (expected 7)\n", find_kth_largest(a1, 6, 2));
+        int a2[] = {10, 5, 8, 3};
+        printf("4th largest: %d  (expected 3)\n\n", find_kth_largest(a2, 4, 4));
+    }
+
+    printf("=== Problem 3: Merge Two Arrays via Insertion Sort ===\n");
+    {
+        int a[] = {5, 1, 9}, b[] = {3, 7, 2, 6};
+        int out[7];
+        merge_sorted(a, 3, b, 4, out);
+        printf("Merged: "); print_arr(out, 7);
+        printf("Expected: {1, 2, 3, 5, 6, 7, 9}\n\n");
+    }
+
+    printf("=== Problem 4.1: Factorial ===\n");
+    printf("factorial(0)  = %lld  (expected 1)\n",       factorial(0));
+    printf("factorial(5)  = %lld  (expected 120)\n",     factorial(5));
+    printf("factorial(10) = %lld  (expected 3628800)\n\n", factorial(10));
+
+    printf("=== Problem 4.2: Fibonacci ===\n");
+    printf("fib(0)  = %lld  (expected 0)\n",  fibonacci(0));
+    printf("fib(7)  = %lld  (expected 13)\n", fibonacci(7));
+    printf("fib(10) = %lld  (expected 55)\n\n", fibonacci(10));
+
+    printf("=== Problem 4.3: Count Digits ===\n");
+    printf("count_digits(0)     = %d  (expected 1)\n", count_digits(0));
+    printf("count_digits(9)     = %d  (expected 1)\n", count_digits(9));
+    printf("count_digits(100)   = %d  (expected 3)\n", count_digits(100));
+    printf("count_digits(98765) = %d  (expected 5)\n\n", count_digits(98765));
+
+    printf("=== Problem 4.4: Power ===\n");
+    printf("power(2.0, 0) = %.3f  (expected 1.000)\n", power(2.0, 0));
+    printf("power(3.0, 4) = %.3f  (expected 81.000)\n", power(3.0, 4));
+    printf("power(2.5, 3) = %.3f  (expected 15.625)\n\n", power(2.5, 3));
+
+    printf("=== Problem 4.5: Palindrome Check ===\n");
+    printf("is_palindrome(\"racecar\",0,6) = %d  (expected 1)\n", is_palindrome("racecar",0,6));
+    printf("is_palindrome(\"hello\",0,4)   = %d  (expected 0)\n", is_palindrome("hello",0,4));
+    printf("is_palindrome(\"a\",0,0)       = %d  (expected 1)\n", is_palindrome("a",0,0));
+    printf("is_palindrome(\"abba\",0,3)    = %d  (expected 1)\n\n", is_palindrome("abba",0,3));
+
+    printf("=== Problem 4.6: Array Sum ===\n");
+    {
+        int a[] = {1,2,3,4,5};
+        printf("array_sum({1..5}) = %d  (expected 15)\n", array_sum(a, 5));
+        int b[] = {-3,7,0};
+        printf("array_sum({-3,7,0}) = %d  (expected 4)\n", array_sum(b, 3));
+        int c[] = {42};
+        printf("array_sum({42}) = %d  (expected 42)\n\n", array_sum(c, 1));
+    }
+
+    printf("=== Problem 4.7: Array Max ===\n");
+    {
+        int a[] = {3,1,9,2,7};
+        printf("array_max({3,1,9,2,7}) = %d  (expected 9)\n", array_max(a, 5));
+        int b[] = {-5,-1,-8};
+        printf("array_max({-5,-1,-8}) = %d  (expected -1)\n", array_max(b, 3));
+        int c[] = {42};
+        printf("array_max({42}) = %d  (expected 42)\n\n", array_max(c, 1));
+    }
+
+    printf("=== Problem 4.8: Binary Search ===\n");
+    {
+        int a[] = {1,3,5,7,9};
+        printf("search(7)  = %d  (expected 3)\n", binary_search(a, 0, 4, 7));
+        printf("search(4)  = %d  (expected -1)\n", binary_search(a, 0, 4, 4));
+        int b[] = {2};
+        printf("search(2)  = %d  (expected 0)\n\n", binary_search(b, 0, 0, 2));
+    }
+
+    printf("=== Problem 5: Merge Sort ===\n");
+    {
+        int a[] = {38,27,43,3,9,82,10};
+        merge_sort(a, 0, 6);
+        printf("Sorted: "); print_arr(a, 7);
+
+        int b[] = {1,2,3,4,5};
+        merge_sort(b, 0, 4);
+        printf("Already sorted: "); print_arr(b, 5);
+
+        int c[] = {5,4,3,2,1};
+        merge_sort(c, 0, 4);
+        printf("Reverse sorted: "); print_arr(c, 5);
+
+        int d[] = {3,1,2,3,1};
+        merge_sort(d, 0, 4);
+        printf("With duplicates: "); print_arr(d, 5);
+        printf("\n");
+    }
+
+    printf("=== Problem 6: Quick Sort (Lomuto) ===\n");
+    {
+        int a[] = {10,7,8,9,1,5};
+        swap_count = 0;
+        quick_sort(a, 0, 5);
+        printf("Sorted: "); print_arr(a, 6);
+        printf("Total swaps: %d\n", swap_count);
+
+        int b[] = {5,4,3,2,1};
+        swap_count = 0;
+        quick_sort(b, 0, 4);
+        printf("Reverse sorted: "); print_arr(b, 5);
+        printf("Swaps (worst-case input): %d\n\n", swap_count);
+    }
+
+    printf("=== Problem 7: Fractional Knapsack ===\n");
+    {
+        Item items1[] = {{10,60},{20,100},{30,120}};
+        printf("Value: %.2f  (expected 240.00)\n",
+               fractional_knapsack(items1, 3, 50));
+        Item items2[] = {{5,50},{10,60},{15,90}};
+        printf("Value: %.2f  (expected 160.00)\n\n",
+               fractional_knapsack(items2, 3, 20));
+    }
+
+    printf("=== Problem 8: Minimum Spanning Tree ===\n");
+    {
+        int g[MAXV][MAXV] = {0};
+        g[0][1]=g[1][0]=2; g[0][3]=g[3][0]=6;
+        g[1][2]=g[2][1]=3; g[1][3]=g[3][1]=8;
+        g[1][4]=g[4][1]=5; g[2][4]=g[4][2]=7;
+        g[3][4]=g[4][3]=9;
+        prims_mst(g, 5);
+
+        Edge edges[] = {
+            {0,1,2},{0,3,6},{1,2,3},{1,3,8},{1,4,5},{2,4,7},{3,4,9}
+        };
+        kruskals_mst(edges, 7, 5);
+    }
+
+    printf("=== Problem 9a: Dijkstra ===\n");
+    {
+        int g[MAXV][MAXV] = {0};
+        g[0][1]=g[1][0]=4;  g[0][4]=g[4][0]=8;
+        g[1][2]=g[2][1]=8;  g[1][4]=g[4][1]=11;
+        g[2][3]=g[3][2]=7;  g[2][4]=g[4][2]=0;
+        g[3][4]=g[4][3]=9;
+        dijkstra(g, 0, 5);
+    }
+
+    printf("=== Problem 9b: Bellman-Ford ===\n");
+    {
+        Edge edges[] = {
+            {0,1,6},{0,2,7},{1,2,8},{1,3,5},{1,4,-4},
+            {2,3,-3},{2,4,9},{3,1,-2},{4,0,2},{4,3,7}
+        };
+        bellman_ford(5, 10, edges, 0);
+    }
+
+    printf("=== Problem 10a: 0/1 Knapsack ===\n");
+    {
+        int w1[] = {2,3,4,5}, v1[] = {3,4,5,6};
+        printf("Max value: %d  (expected 7)\n", knapsack_01(w1, v1, 4, 5));
+        int w2[] = {1,3,4,5}, v2[] = {1,4,5,7};
+        printf("Max value: %d  (expected 9)\n\n", knapsack_01(w2, v2, 4, 7));
+    }
+
+    printf("=== Problem 10b: Minimum Coins ===\n");
+    {
+        int c1[] = {1,5,6,9};
+        printf("min_coins([1,5,6,9], 11) = %d  (expected 2)\n",  min_coins(c1,4,11));
+        int c2[] = {2};
+        printf("min_coins([2], 3)        = %d  (expected -1)\n", min_coins(c2,1,3));
+        int c3[] = {1,2,5};
+        printf("min_coins([1,2,5], 11)   = %d  (expected 3)\n\n", min_coins(c3,3,11));
+    }
+
+    printf("=== Problem 10c: Count Coin Combinations ===\n");
+    {
+        int c1[] = {1,2,3};
+        printf("count_ways([1,2,3], 4)    = %d  (expected 4)\n", count_ways(c1,3,4));
+        int c2[] = {2,5,3,6};
+        printf("count_ways([2,5,3,6], 10) = %d  (expected 5)\n\n", count_ways(c2,4,10));
+    }
+
+    printf("=== Problem 10d: LCS ===\n");
+    {
+        char s1[] = "ABCBDAB", s2[] = "BDCAB";
+        printf("LCS(\"ABCBDAB\",\"BDCAB\") = %d  (expected 4)\n",
+               lcs(s1, s2, 7, 5));
+        char s3[] = "AGGTAB", s4[] = "GXTXAYB";
+        printf("LCS(\"AGGTAB\",\"GXTXAYB\") = %d  (expected 4)\n",
+               lcs(s3, s4, 6, 7));
+        char s5[] = "ABC", s6[] = "AC";
+        printf("LCS(\"ABC\",\"AC\") = %d  (expected 2)\n\n",
+               lcs(s5, s6, 3, 2));
+    }
+
+    printf("=== Problem 10e: LIS ===\n");
+    {
+        int a1[] = {10,9,2,5,3,7,101,18};
+        printf("LIS({10,9,2,5,3,7,101,18}) = %d  (expected 4)\n", lis(a1,8));
+        int a2[] = {0,1,0,3,2,3};
+        printf("LIS({0,1,0,3,2,3}) = %d  (expected 4)\n", lis(a2,6));
+        int a3[] = {7,7,7,7};
+        printf("LIS({7,7,7,7}) = %d  (expected 1)\n", lis(a3,4));
+    }
+
+    return 0;
+}
